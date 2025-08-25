@@ -1,4 +1,3 @@
-
 import { Header } from './components/Header';
 import { HeroSlideshow } from './components/HeroSlideshow';
 import { Statistics } from './components/Statistics';
@@ -34,7 +33,7 @@ function App() {
           title="Nivedan Rathi"
           subtitle="Artificial Intelligence Consultant & International Speaker"
           ctaText="Contact Now"
-          ctaLink="https://wa.me/916377589749" tagline={''} />
+          ctaLink="mailto:nivedan@futureandai.com?cc=team@futureandai.com" tagline={''} />
       </div>
 
       <Statistics statistics={statistics} />

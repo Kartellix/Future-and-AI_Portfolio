@@ -67,7 +67,7 @@ For leaders seeking to transform AI complexity into competitive advantage, Nived
                   {!isExpanded && (
                     <button
                       onClick={() => setIsExpanded(true)}
-                      className="ml-2 text-purple-600 hover:text-purple-700 transition-colors duration-200 font-semibold underline"
+                      className="ml-2 text-blue-700 hover:text-blue-700 transition-colors duration-200 font-semibold underline"
                     >
                       read more...
                     </button>
@@ -80,7 +80,7 @@ For leaders seeking to transform AI complexity into competitive advantage, Nived
                     </p>
                     <button
                       onClick={() => setIsExpanded(false)}
-                      className="text-purple-600 hover:text-purple-700 transition-colors duration-200 font-semibold underline"
+                      className="text-blue-700 hover:text-blue-700 transition-colors duration-200 font-semibold underline"
                     >
                       read less...
                     </button>

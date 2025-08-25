@@ -84,7 +84,7 @@ export const ourOfferings: ServiceDetailCard[] = [
     description: "Get Scalable AI Solutions within 2 weeks",
     features: [
       "Clients: PAR, Aditya Birla, Bajaj Finserv, Polar AI",
-      "Fast-track AI implementation with enterprise-grade POCs, delivering validated solutions ready for scaling"
+      "Fast-track AI implementation with enterprise-grade POCs, delivering validated solutions ready for scaling."
     ],
     buttonText: "Request POC",
     buttonLink: "https://wa.me/916377589749",
@@ -97,7 +97,7 @@ export const ourOfferings: ServiceDetailCard[] = [
     description: "Nivedan has delivered 70+ talks on Global Stages",
     features: [
       "Clients: TEDx, IITB, IIWC Thailand, NTU Singapore (MBA), Whistling Woods, Formidium, HR Conclave, IIDE, Jagruk Fest",
-      "Transforming complex AI concepts into actionable insights - from inspiring teenagers to empowering CEOs"
+      "Transforming complex AI concepts into actionable insights - from inspiring teenagers to empowering CEOs."
     ],
     buttonText: "Book Speaking",
     buttonLink: "https://wa.me/916377589749",
@@ -283,7 +283,6 @@ export const galleryImages: string[] = [
   "/Photo Galary_10.JPG",
   "/Photo Galary_3.JPG",
   "/Photo Gallery_11.jpg",
-  "/Photo Gallery_12.JPG",
   "/Photo Gallery_13.JPG",
   "/Photo Gallery.jpg",
   "/Photo Gallery 2.jpg"

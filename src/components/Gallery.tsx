@@ -15,26 +15,28 @@ export const Gallery: React.FC<GalleryProps> = ({
   const [itemsPerView, setItemsPerView] = useState(2);
   const [itemWidth, setItemWidth] = useState(0);
 
-  // Keep consistent 2 items per view across all devices
+  // Use 1 item per view on mobile (< md), 2 on md+
   const calculateItemsPerView = useCallback(() => {
-    return 2; // Same for all devices
+    if (typeof window === 'undefined') return 2;
+    return window.innerWidth < 768 ? 1 : 2; // Tailwind md breakpoint ~768px
   }, []);
 
-  // Calculate item width for 2 items per view
+  // Calculate item width based on itemsPerView
   const calculateItemWidth = useCallback(() => {
     if (!scrollContainerRef.current) return 0;
     
     const container = scrollContainerRef.current;
     const containerWidth = container.offsetWidth;
     const gap = 16; // 16px gap between items
-    const totalGaps = gap; // Only 1 gap for 2 items
+    const perView = calculateItemsPerView();
+    const totalGaps = gap * (perView - 1);
     const availableWidth = containerWidth - totalGaps;
     
-    return availableWidth / 2; // Always 2 items
-  }, []);
+    return availableWidth / perView;
+  }, [calculateItemsPerView]);
 
-  // Create infinite scroll array - always based on 2 items per view
-  const duplicateCount = 2;
+  // Create infinite scroll array - duplicate count based on items per view
+  const duplicateCount = itemsPerView;
   const infiniteImages = [
     ...images.slice(-duplicateCount),
     ...images,
@@ -49,6 +51,8 @@ export const Gallery: React.FC<GalleryProps> = ({
   useEffect(() => {
     const handleResize = () => {
       setTimeout(() => {
+        const perView = calculateItemsPerView();
+        setItemsPerView(perView);
         const newItemWidth = calculateItemWidth();
         setItemWidth(newItemWidth);
       }, 100);
@@ -58,7 +62,7 @@ export const Gallery: React.FC<GalleryProps> = ({
     window.addEventListener('resize', handleResize);
     
     return () => window.removeEventListener('resize', handleResize);
-  }, [calculateItemWidth]);
+  }, [calculateItemWidth, calculateItemsPerView]);
 
   // Initialize scroll position
   useEffect(() => {
@@ -143,7 +147,7 @@ export const Gallery: React.FC<GalleryProps> = ({
           <button
             onClick={scrollLeft}
             disabled={isTransitioning}
-            className="flex flex-shrink-0 mr-2 lg:mr-4 bg-slate-700 text-white shadow-lg rounded-full p-2 lg:p-3 hover:bg-slate-600 transition-all duration-200 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed z-20"
+            className="hidden md:flex flex-shrink-0 mr-2 lg:mr-4 bg-slate-700 text-white shadow-lg rounded-full p-2 lg:p-3 hover:bg-slate-600 transition-all duration-200 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed z-20"
           >
             <ChevronLeft className="w-4 h-4 lg:w-6 lg:h-6" />
           </button>
@@ -177,7 +181,7 @@ export const Gallery: React.FC<GalleryProps> = ({
                 <img
                   src={image}
                   alt={`Gallery image ${(index % images.length) + 1}`}
-                  className="w-full h-48 sm:h-56 md:h-64 lg:h-72 xl:h-80 object-cover"
+                  className="w-full h-80 sm:h-96 md:h-64 lg:h-72 xl:h-80 object-cover"
                   draggable={false}
                   loading="lazy"
                 />
@@ -189,7 +193,7 @@ export const Gallery: React.FC<GalleryProps> = ({
           <button
             onClick={scrollRight}
             disabled={isTransitioning}
-            className="flex flex-shrink-0 ml-2 lg:ml-4 bg-slate-700 text-white shadow-lg rounded-full p-2 lg:p-3 hover:bg-slate-600 transition-all duration-200 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed z-20"
+            className="hidden md:flex flex-shrink-0 ml-2 lg:ml-4 bg-slate-700 text-white shadow-lg rounded-full p-2 lg:p-3 hover:bg-slate-600 transition-all duration-200 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed z-20"
           >
             <ChevronRight className="w-4 h-4 lg:w-6 lg:h-6" />
           </button>
